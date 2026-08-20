@@ -1,0 +1,85 @@
+// ============================================================
+// ATTA Motors Prisma Schema
+// Datasource: Supabase PostgreSQL
+// No auth — chats are session-scoped via sessionId (localStorage UUID)
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================
+// Chat — a conversation session (no user account required)
+// ============================================================
+model Chat {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sessionId String    @map("session_id")       // browser-generated UUID in localStorage
+  title     String    @default("New Chat")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  messages  Message[]
+
+  @@index([sessionId, updatedAt(sort: Desc)])
+  @@map("atta_chats")
+}
+
+// ============================================================
+// Message — a single user or assistant turn within a chat
+// ============================================================
+model Message {
+  id        String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  chatId    String      @map("chat_id") @db.Uuid
+  role      MessageRole
+  content   String
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  chat      Chat        @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  @@index([chatId, createdAt])
+  @@map("atta_messages")
+}
+
+// ============================================================
+// Car — vehicle listing in ATTA Motors inventory
+// ============================================================
+model Car {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  make        String                          // e.g. "Toyota"
+  model       String                          // e.g. "Camry"
+  year        Int
+  price       Decimal   @db.Decimal(10, 2)
+  status      CarStatus @default(available)
+  description String
+  mileage       Int?
+  engine        String?
+  transmission  String?
+  color         String?
+  fuelType      String?
+  imageUrls   String[]  @map("image_urls")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("atta_cars")
+}
+
+// ============================================================
+// Enums
+// ============================================================
+enum MessageRole {
+  user
+  assistant
+}
+
+enum CarStatus {
+  available
+  sold
+  reserved
+}

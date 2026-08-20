@@ -1,0 +1,3 @@
+- [x] **Hero Gallery Redesign**: Revert `components/HeroGallery.tsx` to use premium 4K Unsplash cinematic photography and restore the sleek dark gradients.
+- [x] **Storytelling Redesign**: Update `app/page.tsx` to use cohesive luxury automotive photography instead of the glowing AI assets.
+- [x] **Grid Refinement**: Ensure the 6-car Featured Vehicles grid looks clean and professional.
