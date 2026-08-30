@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import HeroGallery from "@/components/HeroGallery";
+import Hero from "@/components/Hero";
 import TiltCard from "@/components/TiltCard";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import styles from "./page.module.css";
@@ -32,65 +32,7 @@ export default async function HomePage() {
 
       <main>
         {/* ── Hero ──────────────────────────────────────────────────────────── */}
-        <section className="relative w-full h-screen min-h-[600px] flex items-center overflow-hidden" aria-label="Hero section">
-          {/* Animated Background Gallery */}
-          <HeroGallery />
-
-          <div className="container relative z-20 flex flex-col items-start px-6">
-            {/* Left side: headline + CTA */}
-            <div className="max-w-2xl mt-20">
-              <ScrollReveal delay={0}>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-4 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-                  <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]" />
-                  <span className="text-xs font-semibold text-white/80 tracking-wide uppercase">AI Advisor Online</span>
-                </div>
-              </ScrollReveal>
-              <ScrollReveal delay={0.1}>
-                <h1 className={`${styles.heroHeading} mb-4 drop-shadow-2xl`}>
-                  Experience Your
-                  <br />
-                  <span className={styles.yellowText}>Dream Car.</span>
-                </h1>
-              </ScrollReveal>
-              <ScrollReveal delay={0.2}>
-                <p className={`${styles.heroSubtext} mb-8 text-white/80 drop-shadow-lg text-lg`}>
-                  Talk to our AI assistant to browse premium inventory, compare high-end models, and connect with our team — instantly.
-                </p>
-              </ScrollReveal>
-              <ScrollReveal delay={0.3}>
-                <div className="flex gap-4">
-                  <Link href="/chat" className="btn btn-primary shadow-[0_10px_30px_rgba(245,197,24,0.4)] hover:-translate-y-1 transition-transform border border-yellow-500/50" id="hero-chat-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="mr-2 inline"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    Start Chatting
-                  </Link>
-                  <Link href="#inventory" className="btn btn-outline hover:-translate-y-1 transition-transform bg-white/5 backdrop-blur-md text-white border-white/20 hover:bg-white/10" id="hero-inventory-btn">
-                    Browse Inventory
-                  </Link>
-                </div>
-              </ScrollReveal>
-
-              {/* Stats strip */}
-              <ScrollReveal delay={0.4}>
-                <div className={`${styles.stats} mt-12 bg-black/40 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl inline-flex gap-8`}>
-                  <div className={styles.stat}>
-                    <span className={`${styles.statNum} text-white drop-shadow-md`}>50+</span>
-                    <span className={`${styles.statLabel} text-white/70`}>Cars Available</span>
-                  </div>
-                  <div className="w-[1px] bg-white/20" aria-hidden="true" />
-                  <div className={styles.stat}>
-                    <span className={`${styles.statNum} text-white drop-shadow-md`}>24/7</span>
-                    <span className={`${styles.statLabel} text-white/70`}>AI Assistant</span>
-                  </div>
-                  <div className="w-[1px] bg-white/20" aria-hidden="true" />
-                  <div className={styles.stat}>
-                    <span className={`${styles.statNum} text-white drop-shadow-md`}>5★</span>
-                    <span className={`${styles.statLabel} text-white/70`}>Customer Rating</span>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         {/* ── Storytelling Features Strip ────────────────────────────────────────────────── */}
         <section className="py-32 relative z-10 overflow-hidden" aria-label="Key features">
