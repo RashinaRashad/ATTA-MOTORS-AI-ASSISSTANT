@@ -234,13 +234,13 @@ MANDATORY BOOKING RULE: The customer's identity is already registered with ATTA 
       data: { chatId: chat.id, role: "assistant", content: cleanReply },
     });
 
-    // ── 10. Contact detection → Resend email & Lead Log ──────────────────────
+    // ── 10. Contact detection → Resend email ONLY on Booking / Test Drive ────────
     let contactDetected = false;
-    const detectedEmail = userEmail || detectEmailInMessage(message);
-    if (detectedEmail || isBookingOrTestDrive) {
+    // Send email to owner ONLY if client message explicitly contains booking/test drive request!
+    if (isBookingOrTestDrive) {
       contactDetected = true;
-      const targetEmail = detectedEmail || "customer@attamotors.com";
-      const targetName = userName || detectNameInMessage(message) || undefined;
+      const targetEmail = userEmail || detectEmailInMessage(message) || "customer@attamotors.com";
+      const targetName = userName || detectNameInMessage(message) || "Valued Customer";
       try {
         await sendContactNotification({
           name: targetName,

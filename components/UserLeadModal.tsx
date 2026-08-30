@@ -27,20 +27,9 @@ export default function UserLeadModal({ isOpen, initialName = "", initialEmail =
     setLoading(true);
 
     try {
-      // Store locally
+      // Store locally (and pass to session) — NO email sent on modal submit
       localStorage.setItem("atta_user_name", name.trim());
       localStorage.setItem("atta_user_email", email.trim());
-
-      // Notify dealership / Supabase via API
-      await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: `👋 New Live Visitor Joined Chat: ${name.trim()} (${email.trim()})`,
-          sessionId: localStorage.getItem("atta_session_id") || "guest-session",
-        }),
-      }).catch(() => null);
-
       onComplete(name.trim(), email.trim());
     } catch {
       onComplete(name.trim(), email.trim());
