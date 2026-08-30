@@ -86,19 +86,17 @@ export default function Hero() {
         />
       </div>
 
-      {/* Optimized Light Dark Overlays for Bright, Crisp Car Visibility */}
-      <div className="absolute inset-0 bg-black/20 z-10 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/20 to-transparent z-10 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/85 via-[#050505]/30 to-transparent z-10 pointer-events-none" />
+      {/* Subtle bottom fade transition into page content (NO dark overlays covering the photo) */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#050505] to-transparent z-10 pointer-events-none" />
 
-      {/* Hero Content Container */}
+      {/* Hero Content Container with Glassmorphism text card for 100% photo visibility */}
       <div className="container relative z-20 flex flex-col items-start px-6">
-        <div ref={contentRef} className="max-w-3xl mt-20">
+        <div ref={contentRef} className="max-w-3xl mt-16 p-8 md:p-10 rounded-3xl bg-[#0a0a0a]/65 backdrop-blur-xl border border-[#f5c518]/20 shadow-[0_20px_50px_rgba(0,0,0,0.8),_0_0_30px_rgba(245,197,24,0.15)]">
           {/* AI Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-5 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-            <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]" />
-            <span className="text-xs font-semibold text-white/90 tracking-wide uppercase">
-              AI Advisor Online 24/7
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f5c518]/15 border border-[#f5c518]/30 backdrop-blur-md mb-5 shadow-[0_0_15px_rgba(245,197,24,0.2)]">
+            <div className="w-2.5 h-2.5 rounded-full bg-[#22c55e] shadow-[0_0_10px_#22c55e] animate-pulse" />
+            <span className="text-xs font-bold text-[#f5c518] tracking-wider uppercase font-heading">
+              24/7 AI Automotive Concierge Online
             </span>
           </div>
 
@@ -106,21 +104,21 @@ export default function Hero() {
           <h1 className="font-heading font-black text-4xl sm:text-5xl md:text-6xl text-white uppercase tracking-tight leading-[1.1] mb-6 drop-shadow-2xl">
             YOUR DREAM CAR,
             <br />
-            <span className="bg-gradient-to-r from-[#ffe580] via-[#f5c518] to-[#c89a00] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(245,197,24,0.3)]">
+            <span className="bg-gradient-to-r from-[#ffe580] via-[#f5c518] to-[#c89a00] bg-clip-text text-transparent drop-shadow-[0_2px_15px_rgba(245,197,24,0.4)]">
               ONE CONVERSATION AWAY.
             </span>
           </h1>
 
           {/* Subtext */}
-          <p className="text-white/80 text-base sm:text-lg md:text-xl font-body leading-relaxed mb-8 max-w-xl drop-shadow-lg">
-            Talk to our AI assistant to browse premium inventory, compare high-end models, and connect with our team — instantly.
+          <p className="text-white/90 text-base sm:text-lg md:text-xl font-body leading-relaxed mb-8 max-w-xl">
+            Talk to our intelligent AI advisor to browse premium inventory, compare detailed specifications, and connect with our sales team instantly.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap gap-4">
             <a
               href="#inventory"
-              className="btn btn-primary px-7 py-3.5 rounded-xl font-heading text-sm font-bold shadow-[0_10px_30px_rgba(245,197,24,0.4)] hover:-translate-y-1 transition-transform border border-yellow-500/50 flex items-center gap-2"
+              className="btn btn-primary px-7 py-3.5 rounded-xl font-heading text-sm font-extrabold shadow-[0_10px_30px_rgba(245,197,24,0.4)] hover:-translate-y-1 transition-all border border-yellow-500/50 flex items-center gap-2"
               id="hero-inventory-btn"
             >
               Browse Inventory ↓
@@ -128,7 +126,7 @@ export default function Hero() {
 
             <Link
               href="/chat"
-              className="btn btn-outline px-7 py-3.5 rounded-xl font-heading text-sm font-bold hover:-translate-y-1 transition-transform bg-white/10 backdrop-blur-md text-white border-white/20 hover:bg-white/20 flex items-center gap-2"
+              className="btn btn-outline px-7 py-3.5 rounded-xl font-heading text-sm font-extrabold hover:-translate-y-1 transition-all bg-white/10 backdrop-blur-md text-white border-white/30 hover:bg-white/20 flex items-center gap-2"
               id="hero-chat-btn"
             >
               <svg

@@ -207,19 +207,50 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ── CTA Banner ────────────────────────────────────────────────────── */}
-        <section className={`${styles.ctaBanner} pb-20`} aria-label="Call to action">
-          <div className="container relative z-10">
+        {/* ── Hyper-Luxury CTA Banner ────────────────────────────────────────────── */}
+        <section className="pb-24 pt-8 relative z-10" aria-label="Call to action">
+          <div className="container relative z-10 max-w-5xl mx-auto px-6">
             <ScrollReveal>
-              <TiltCard className="max-w-4xl mx-auto">
-                <div className={`${styles.ctaInner} ${styles.glassCard}`} style={{ transformStyle: "preserve-3d" }}>
-                  <div style={{ transform: "translateZ(30px)" }}>
-                    <h2 className="text-3xl font-bold text-white mb-2 font-heading">Ready to find your perfect car?</h2>
-                    <p className="text-white/70">Our AI assistant is available 24/7 — no appointment needed.</p>
+              <TiltCard className="w-full">
+                <div
+                  className="relative rounded-3xl p-10 md:p-14 overflow-hidden bg-gradient-to-br from-[#1c1a14] via-[#141414] to-[#1a1810] border border-[#f5c518]/30 shadow-[0_20px_60px_rgba(0,0,0,0.8),_0_0_40px_rgba(245,197,24,0.12),_inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col md:flex-row items-center justify-between gap-8"
+                  style={{ transformStyle: "preserve-3d" }}
+                >
+                  {/* Top Golden Light Beam */}
+                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#f5c518] to-transparent pointer-events-none" />
+
+                  {/* Left Content */}
+                  <div className="flex-1 text-left" style={{ transform: "translateZ(30px)" }}>
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f5c518]/10 border border-[#f5c518]/25 backdrop-blur-md mb-4 shadow-[0_0_15px_rgba(245,197,24,0.15)]">
+                      <span className="text-[#f5c518] text-xs">✨</span>
+                      <span className="text-xs font-bold text-[#f5c518] uppercase tracking-wider font-heading">
+                        24/7 BESPOKE AUTOMOTIVE AI CONCIERGE
+                      </span>
+                    </div>
+
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-heading leading-tight mb-3">
+                      Experience The Art of{" "}
+                      <span className="bg-gradient-to-r from-[#ffe580] via-[#f5c518] to-[#c89a00] bg-clip-text text-transparent drop-shadow-[0_2px_15px_rgba(245,197,24,0.4)]">
+                        Automotive Excellence.
+                      </span>
+                    </h2>
+
+                    <p className="text-white/90 text-base md:text-lg font-body leading-relaxed max-w-xl">
+                      Elevate your vehicle search with bespoke 24/7 AI consultation. Access real-time inventory intelligence, luxury comparisons, and instant test-drive scheduling — effortless, instant, and personalized for you.
+                    </p>
                   </div>
-                  <Link href="/chat" className="btn btn-primary shadow-[0_0_20px_rgba(245,197,24,0.3)] mt-4 md:mt-0" id="cta-banner-btn" style={{ transform: "translateZ(40px)" }}>
-                    Chat Now — It&apos;s Free
-                  </Link>
+
+                  {/* Right Glowing Action Button */}
+                  <div className="shrink-0" style={{ transform: "translateZ(45px)" }}>
+                    <Link
+                      href="/chat"
+                      className="px-8 py-4 rounded-xl font-heading text-base font-extrabold text-black bg-gradient-to-br from-[#ffe580] via-[#f5c518] to-[#c89a00] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),_0_4px_0_#8a6a00,_0_10px_30px_rgba(245,197,24,0.4)] hover:translate-y-[-2px] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),_0_6px_0_#8a6a00,_0_15px_40px_rgba(245,197,24,0.5)] active:translate-y-[1px] transition-all inline-flex items-center gap-3"
+                      id="cta-banner-btn"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                      Launch AI Concierge →
+                    </Link>
+                  </div>
                 </div>
               </TiltCard>
             </ScrollReveal>

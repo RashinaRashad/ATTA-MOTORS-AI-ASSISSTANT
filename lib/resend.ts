@@ -12,8 +12,10 @@ export interface ContactInfo {
 
 // ─── Send lead notification email ─────────────────────────────────────────────
 export async function sendContactNotification(contact: ContactInfo): Promise<void> {
-  const fromEmail = process.env.RESEND_FROM_EMAIL ?? "notifications@attamotors.com";
-  const toEmail = process.env.RESEND_TO_EMAIL ?? "sales@attamotors.com";
+  const rawFrom = process.env.RESEND_FROM_EMAIL?.trim();
+  const rawTo = process.env.RESEND_TO_EMAIL?.trim();
+  const fromEmail = rawFrom && rawFrom.length > 0 ? rawFrom : "onboarding@resend.dev";
+  const toEmail = rawTo && rawTo.length > 0 ? rawTo : "sales@attamotors.com";
 
   const html = `
 <!DOCTYPE html>

@@ -3,14 +3,14 @@
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { useRef, useEffect } from "react";
 
-export function ScrollReveal({ children, delay = 0, yOffset = 75 }: { children: React.ReactNode, delay?: number, yOffset?: number }) {
+export function ScrollReveal({ children, delay = 0, yOffset = 50 }: { children: React.ReactNode, delay?: number, yOffset?: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset, rotateX: 15, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 1.0, delay, type: "spring", bounce: 0.2 }}
-      style={{ perspective: "1500px", transformStyle: "preserve-3d" }}
+      initial={{ opacity: 0, y: yOffset, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
+      className="w-full"
     >
       {children}
     </motion.div>

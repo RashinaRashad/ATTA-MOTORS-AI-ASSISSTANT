@@ -48,10 +48,8 @@ export default function HeroGallery() {
         </motion.div>
       </AnimatePresence>
       
-      {/* Dark Gradient Overlays for Readability & Cinematic Mood */}
-      <div className="absolute inset-0 bg-black/40 z-10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent z-10" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/60 to-transparent z-10" />
+      {/* Subtle bottom fade transition into page content (NO dark overlays covering the photo) */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#050505] to-transparent z-10 pointer-events-none" />
     </div>
   );
 }
