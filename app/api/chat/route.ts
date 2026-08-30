@@ -108,7 +108,20 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
       max_tokens: 1024,
     });
 
-    const rawReply = completion.choices[0]?.message?.content ?? "Sorry, I could not generate a response.";
+    let rawReply = completion.choices[0]?.message?.content ?? "Sorry, I could not generate a response.";
+
+    // ── 7.5. Clean out safety flag headers injected by OpenRouter/guardrails ─
+    rawReply = rawReply
+      .replace(/^User Safety:\s*\w+\s*/gim, "")
+      .replace(/^Response Safety:\s*\w+\s*/gim, "")
+      .replace(/^Safety:\s*\w+\s*/gim, "")
+      .replace(/User Safety:\s*\w+/gi, "")
+      .replace(/Response Safety:\s*\w+/gi, "")
+      .trim();
+
+    if (!rawReply) {
+      rawReply = "I would be happy to help you with ATTA Motors inventory! How can I assist you today?";
+    }
 
     // ── 8. Parse car JSON block from AI response ──────────────────────────────
     let referencedCars: CarData[] = [];
@@ -138,6 +151,31 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
       }
       // Remove the cars block from the displayed reply text
       cleanReply = rawReply.replace(/```cars\n[\s\S]*?```/g, "").trim();
+    }
+
+    // ── 8.5 Fail-safe Fallback: If AI forgot ```cars``` block but cars exist ──
+    if (referencedCars.length === 0 && cars.length > 0) {
+      // Check if reply mentions any car model/make or if user is searching for cars
+      const matchesText = cleanReply.toLowerCase();
+      const mentionedCars = cars.filter(
+        (c) =>
+          matchesText.includes(c.make.toLowerCase()) ||
+          matchesText.includes(c.model.toLowerCase()) ||
+          matchesText.includes(c.id.toLowerCase())
+      );
+
+      const carsToAttach = mentionedCars.length > 0 ? mentionedCars : cars;
+      referencedCars = carsToAttach.slice(0, 4).map((dbCar) => ({
+        id: dbCar.id,
+        make: dbCar.make,
+        model: dbCar.model,
+        year: dbCar.year,
+        price: Number(dbCar.price),
+        status: dbCar.status,
+        description: dbCar.description,
+        imageUrls: dbCar.imageUrls,
+        imageUrl: dbCar.imageUrls?.[0] ?? "",
+      }));
     }
 
     // ── 9. Save assistant message ─────────────────────────────────────────────
