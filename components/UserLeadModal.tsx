@@ -4,12 +4,14 @@ import { useState } from "react";
 
 interface UserLeadModalProps {
   isOpen: boolean;
+  initialName?: string;
+  initialEmail?: string;
   onComplete: (name: string, email: string) => void;
 }
 
-export default function UserLeadModal({ isOpen, onComplete }: UserLeadModalProps) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+export default function UserLeadModal({ isOpen, initialName = "", initialEmail = "", onComplete }: UserLeadModalProps) {
+  const [name, setName] = useState(initialName);
+  const [email, setEmail] = useState(initialEmail);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 

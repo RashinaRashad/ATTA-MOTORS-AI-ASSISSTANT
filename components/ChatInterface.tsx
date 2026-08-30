@@ -94,6 +94,8 @@ export default function ChatInterface() {
     <>
       <UserLeadModal 
         isOpen={showLeadModal} 
+        initialName={userName}
+        initialEmail={userEmail}
         onComplete={handleModalComplete} 
       />
 
@@ -122,9 +124,15 @@ export default function ChatInterface() {
             Registered Visitor
           </div>
 
-          <div className="p-3 mx-2 my-1 rounded-xl bg-[#f5c518]/10 border-l-3 border-[#f5c518] text-[var(--text-primary)] text-[0.84rem]">
+          <div className="p-3 mx-2 my-1 rounded-xl bg-[#f5c518]/10 border-l-3 border-[#f5c518] text-[var(--text-primary)] text-[0.84rem] relative group">
             <strong className="block font-heading text-[#f5c518]">{userName || "Guest Visitor"}</strong>
-            <span className="text-[0.7rem] text-[var(--text-secondary)] block truncate">{userEmail || "Concierge Session"}</span>
+            <span className="text-[0.7rem] text-[var(--text-secondary)] block truncate mb-1.5">{userEmail || "Concierge Session"}</span>
+            <button
+              onClick={() => setShowLeadModal(true)}
+              className="text-[0.68rem] text-[#f5c518] hover:underline font-bold flex items-center gap-1 cursor-pointer"
+            >
+              ✏️ Change Name / Email
+            </button>
           </div>
 
           <div className="mt-auto p-4 border-t border-[var(--border)] text-[0.72rem] text-[var(--text-muted)] text-center leading-relaxed">
