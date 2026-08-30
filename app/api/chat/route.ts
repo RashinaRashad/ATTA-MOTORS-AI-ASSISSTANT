@@ -127,35 +127,48 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
     let referencedCars: CarData[] = [];
     let cleanReply = rawReply;
 
-    const carsBlockMatch = rawReply.match(/```cars\n([\s\S]*?)```/);
+    const carsBlockMatch = rawReply.match(/```cars[\s\S]*?(```|$)/i);
     if (carsBlockMatch) {
       try {
-        const parsedCars = JSON.parse(carsBlockMatch[1]) as CarData[];
-        // Validate that referenced cars actually exist in our DB
-        const validCarIds = new Set(cars.map((c) => c.id));
-        referencedCars = parsedCars.filter((c) => validCarIds.has(c.id));
-        // Enrich with full description from DB
-        referencedCars = referencedCars.map((refCar) => {
-          const dbCar = cars.find((c) => c.id === refCar.id);
-          return dbCar
-            ? {
-                ...refCar,
-                description: dbCar.description,
-                price: Number(dbCar.price),
-                imageUrls: dbCar.imageUrls,
-              }
-            : refCar;
-        });
+        const jsonMatch = carsBlockMatch[0].match(/\[[\s\S]*?\]/);
+        if (jsonMatch) {
+          const parsedCars = JSON.parse(jsonMatch[0]) as CarData[];
+          const validCarIds = new Set(cars.map((c) => c.id));
+          referencedCars = parsedCars.filter((c) => validCarIds.has(c.id));
+          referencedCars = referencedCars.map((refCar) => {
+            const dbCar = cars.find((c) => c.id === refCar.id);
+            return dbCar
+              ? {
+                  ...refCar,
+                  description: dbCar.description,
+                  price: Number(dbCar.price),
+                  imageUrls: dbCar.imageUrls,
+                }
+              : refCar;
+          });
+        }
       } catch {
         // Malformed JSON block — silently ignore
       }
-      // Remove the cars block from the displayed reply text
-      cleanReply = rawReply.replace(/```cars\n[\s\S]*?```/g, "").trim();
     }
 
-    // ── 8.5 Fail-safe Fallback: If AI forgot ```cars``` block but cars exist ──
-    if (referencedCars.length === 0 && cars.length > 0) {
-      // Check if reply mentions any car model/make or if user is searching for cars
+    // Always strip ANY ```cars block (closed or unclosed) from displayed reply text
+    cleanReply = rawReply
+      .replace(/```cars[\s\S]*?(```|$)/gi, "")
+      .replace(/```cars/gi, "")
+      .trim();
+
+    // ── 8.5 Check if message is Booking, Test Drive, or Email submission ─────
+    const isBookingOrEmail =
+      /book|test\s*drive|schedule|email|gmail|contact|reservation|share\s*your\s*email/i.test(message) ||
+      Boolean(detectEmailInMessage(message));
+
+    // CRITICAL REQUIREMENT: If the user is booking, requesting a test drive, or providing their email,
+    // NEVER show car cards/pictures. Car cards should ONLY appear during car recommendations/search.
+    if (isBookingOrEmail) {
+      referencedCars = [];
+    } else if (referencedCars.length === 0 && cars.length > 0) {
+      // Fail-safe Fallback: Attach car cards ONLY when user is asking for car options/search
       const matchesText = cleanReply.toLowerCase();
       const mentionedCars = cars.filter(
         (c) =>
@@ -164,18 +177,19 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
           matchesText.includes(c.id.toLowerCase())
       );
 
-      const carsToAttach = mentionedCars.length > 0 ? mentionedCars : cars;
-      referencedCars = carsToAttach.slice(0, 4).map((dbCar) => ({
-        id: dbCar.id,
-        make: dbCar.make,
-        model: dbCar.model,
-        year: dbCar.year,
-        price: Number(dbCar.price),
-        status: dbCar.status,
-        description: dbCar.description,
-        imageUrls: dbCar.imageUrls,
-        imageUrl: dbCar.imageUrls?.[0] ?? "",
-      }));
+      if (mentionedCars.length > 0) {
+        referencedCars = mentionedCars.slice(0, 4).map((dbCar) => ({
+          id: dbCar.id,
+          make: dbCar.make,
+          model: dbCar.model,
+          year: dbCar.year,
+          price: Number(dbCar.price),
+          status: dbCar.status,
+          description: dbCar.description,
+          imageUrls: dbCar.imageUrls,
+          imageUrl: dbCar.imageUrls?.[0] ?? "",
+        }));
+      }
     }
 
     // ── 9. Save assistant message ─────────────────────────────────────────────

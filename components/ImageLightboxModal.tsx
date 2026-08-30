@@ -43,7 +43,7 @@ export default function ImageLightboxModal({ car, initialIndex, isOpen, onClose 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 transition-all duration-300 animate-fadeIn">
+    <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/95 backdrop-blur-md p-4 transition-all duration-300 animate-fadeIn">
       {/* Overlay Background Click to Close */}
       <div className="absolute inset-0" onClick={onClose} />
 

@@ -15,12 +15,14 @@ interface MessageBubbleProps {
 function formatMarkdownText(text: string): React.ReactNode {
   if (typeof text !== "string") return text;
 
-  // Clean out any safety headers injected by LLM/guardrails
+  // Clean out any safety headers or raw ```cars blocks injected by LLM/guardrails
   const cleanStr = text
     .replace(/^User Safety:\s*\w+\s*/gim, "")
     .replace(/^Response Safety:\s*\w+\s*/gim, "")
     .replace(/User Safety:\s*\w+/gi, "")
     .replace(/Response Safety:\s*\w+/gi, "")
+    .replace(/```cars[\s\S]*?(```|$)/gi, "")
+    .replace(/```cars/gi, "")
     .trim();
 
   // Split text into paragraphs by double newlines or single newlines
