@@ -26,9 +26,10 @@ export default function Footer() {
             <span className={styles.muted}>Terms of Service</span>
           </div>
           <div className={styles.col}>
-            <h4>Contact</h4>
-            <span className={styles.muted}>sales@attamotors.com</span>
-            <span className={styles.muted}>Lahore, Pakistan</span>
+            <h4>Contact & Dealership</h4>
+            <span className={styles.muted}><strong>CEO:</strong> Muhammad Abdullah Chaudhry</span>
+            <span className={styles.muted}><strong>Phone:</strong> 03444446145</span>
+            <span className={styles.muted}><strong>Address:</strong> Oppst. to Convey MP Check Post, Kharian Cantt</span>
           </div>
         </div>
       </div>

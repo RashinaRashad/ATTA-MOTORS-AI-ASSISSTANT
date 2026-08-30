@@ -237,6 +237,34 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* ── Dealership & Contact Info ─────────────────────────────────────── */}
+        <section className="py-16 relative z-10" aria-label="Dealership Info">
+          <div className="container max-w-4xl mx-auto px-6">
+            <ScrollReveal>
+              <div className="bg-gradient-to-br from-[#1a1a1a] via-[#141414] to-[#181818] border border-[#f5c518]/20 rounded-2xl p-8 shadow-[0_10px_30px_rgba(0,0,0,0.6),_inset_0_1px_0_rgba(255,255,255,0.05)] text-center relative overflow-hidden">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-[2px] bg-gradient-to-r from-transparent via-[#f5c518] to-transparent" />
+                <span className="text-xs font-bold uppercase tracking-widest text-[#f5c518] mb-2 block">Dealership Headquarters</span>
+                <h2 className="text-3xl font-extrabold text-white font-heading mb-6">Visit ATTA Motors</h2>
+                
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                  <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <span className="text-xs text-[#aaa] uppercase tracking-wider block mb-1">Chief Executive Officer</span>
+                    <strong className="text-white text-base block font-heading">Muhammad Abdullah Chaudhry</strong>
+                  </div>
+                  <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <span className="text-xs text-[#aaa] uppercase tracking-wider block mb-1">Phone / WhatsApp</span>
+                    <a href="tel:03444446145" className="text-[#f5c518] font-bold text-base block hover:underline">03444446145</a>
+                  </div>
+                  <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <span className="text-xs text-[#aaa] uppercase tracking-wider block mb-1">Showroom Address</span>
+                    <span className="text-white/90 text-sm block leading-snug">Oppst. to Convey MP Check Post, Kharian Cantt</span>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+
         {/* ── CTA Banner ────────────────────────────────────────────────────── */}
         <section className={`${styles.ctaBanner} pb-20`} aria-label="Call to action">
           <div className="container relative z-10">
