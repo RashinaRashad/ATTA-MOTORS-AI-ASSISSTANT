@@ -1,3 +1,4 @@
+import Navbar from "@/components/Navbar";
 import ChatInterface from "@/components/ChatInterface";
 
 export const metadata = {
@@ -7,8 +8,11 @@ export const metadata = {
 
 export default function ChatPage() {
   return (
-    <div className="bg-black min-h-[calc(100vh-64px)]">
-      <ChatInterface />
+    <div className="bg-[var(--bg-main)] text-[var(--text-primary)] min-h-screen transition-colors duration-300">
+      <Navbar />
+      <div className="pt-16">
+        <ChatInterface />
+      </div>
     </div>
   );
 }

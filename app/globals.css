@@ -5,7 +5,8 @@
 @tailwind utilities;
 
 /* ─── Design Tokens ──────────────────────────────────────────────────────────── */
-:root {
+:root,
+[data-theme="dark"] {
   /* Brand palette */
   --yellow: #f5c518;
   --yellow-hover: #e6b800;
@@ -19,6 +20,9 @@
   --text-primary: #ffffff;
   --text-secondary: #a0a0a0;
   --text-muted: #555555;
+  --bg-main: #050505;
+  --card-bg: rgba(26, 26, 26, 0.85);
+  --nav-bg: rgba(10, 10, 10, 0.92);
   --green: #22c55e;
   --red: #ef4444;
   --orange: #f97316;
@@ -46,6 +50,27 @@
   --radius-md: 12px;
   --radius-lg: 18px;
   --radius-xl: 24px;
+}
+
+[data-theme="light"] {
+  --yellow: #d4a000;
+  --yellow-hover: #b88a00;
+  --yellow-muted: rgba(212, 160, 0, 0.15);
+  --yellow-glow: rgba(212, 160, 0, 0.3);
+  --black: #0f172a;
+  --charcoal: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #e2e8f0;
+  --border: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --bg-main: #f8fafc;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
 /* ─── Reset & Base ───────────────────────────────────────────────────────────── */
@@ -76,19 +101,20 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: #050505;
+  background-color: var(--bg-main);
   background-image: 
-    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(245, 197, 24, 0.2), transparent 70%),
-    radial-gradient(ellipse 70% 50% at 90% 35%, rgba(245, 197, 24, 0.14), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 10% 68%, rgba(245, 197, 24, 0.15), transparent 60%),
-    radial-gradient(ellipse 80% 60% at 50% 98%, rgba(245, 197, 24, 0.18), transparent 70%),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(245, 197, 24, 0.16), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 90% 35%, rgba(245, 197, 24, 0.12), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 10% 68%, rgba(245, 197, 24, 0.12), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 98%, rgba(245, 197, 24, 0.15), transparent 70%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.015) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 40px;
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   overflow-x: hidden;
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
 h1, h2, h3, h4, h5, h6 {

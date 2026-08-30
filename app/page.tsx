@@ -35,7 +35,7 @@ export default async function HomePage() {
         <Hero />
 
         {/* ── Storytelling Features Strip ────────────────────────────────────────────────── */}
-        <section className="py-32 relative z-10 overflow-hidden" aria-label="Key features">
+        <section id="about" className="py-32 relative z-10 overflow-hidden" aria-label="Key features">
           {/* Ambient Floating Yellow Light Orbs */}
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#f5c518]/10 blur-[150px] rounded-full pointer-events-none z-0" />
           <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-[#f5c518]/12 blur-[130px] rounded-full pointer-events-none z-0" />
