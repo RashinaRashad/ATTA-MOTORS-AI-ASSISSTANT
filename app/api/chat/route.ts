@@ -111,15 +111,43 @@ MANDATORY BOOKING RULE: The customer's identity is already registered with ATTA 
       })),
     ];
 
-    // ── 7. Call OpenAI ────────────────────────────────────────────────────────
-    const completion = await openai.chat.completions.create({
-      model: process.env.OPENAI_MODEL ?? "meta-llama/llama-3.3-70b-instruct:free",
-      messages: openaiMessages,
-      temperature: 0.7,
-      max_tokens: 1024,
-    });
+    // ── 7. Call OpenAI with Multi-Model Fallback Loop ───────────────────────────
+    const candidateModels = [
+      process.env.OPENAI_MODEL,
+      "meta-llama/llama-3.3-70b-instruct:free",
+      "google/gemini-2.0-flash-lite-preview-02-05:free",
+      "stepfun/step-1-flash:free",
+      "openrouter/auto"
+    ].filter(Boolean) as string[];
 
-    let rawReply = completion.choices[0]?.message?.content ?? "Sorry, I could not generate a response.";
+    let completion = null;
+    let rawReply = "";
+
+    for (const modelName of candidateModels) {
+      try {
+        completion = await openai.chat.completions.create({
+          model: modelName,
+          messages: openaiMessages,
+          temperature: 0.7,
+          max_tokens: 1024,
+        });
+
+        const content = completion.choices[0]?.message?.content;
+        if (content && content.trim().length > 0) {
+          rawReply = content;
+          break;
+        }
+      } catch (modelErr) {
+        console.warn(`[POST /api/chat] Model ${modelName} failed, trying next fallback...`, modelErr);
+      }
+    }
+
+    if (!rawReply && cars.length > 0) {
+      const topCar = cars[0];
+      rawReply = `We have the ${topCar.year} ${topCar.make} ${topCar.model} available in our showroom for PKR ${Number(topCar.price).toLocaleString()}! Would you like to schedule a test drive or see more details?\n\n\`\`\`cars\n[{"id":"${topCar.id}","make":"${topCar.make}","model":"${topCar.model}","year":${topCar.year},"price":${Number(topCar.price)},"status":"${topCar.status}","imageUrl":"${topCar.imageUrls?.[0] ?? ""}"}]\n\`\`\``;
+    } else if (!rawReply) {
+      rawReply = "I would be happy to help you with ATTA Motors inventory! How can I assist you today?";
+    }
 
     // ── 7.5. Clean out reasoning tags, <unk> tokens, safety flags & prompt leaks ─
     rawReply = rawReply

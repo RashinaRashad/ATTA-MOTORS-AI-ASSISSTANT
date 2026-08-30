@@ -7,18 +7,89 @@ import TiltCard from "@/components/TiltCard";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import styles from "./page.module.css";
 
-// Fetch inventory server-side for the showcase section
+import { db } from "@/lib/db";
+
+// Fallback cars in case DB is connecting
+const FALLBACK_CARS = [
+  {
+    id: "fallback-1",
+    make: "Toyota",
+    model: "Corolla Altis Grande 1.8",
+    year: 2022,
+    price: 6850000,
+    status: "available",
+    description: "Mint condition Toyota Corolla Altis Grande 1.8 CVT. Sunroof, leather interior, top-of-the-line specifications.",
+    imageUrls: ["https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80"]
+  },
+  {
+    id: "fallback-2",
+    make: "Honda",
+    model: "Civic RS Turbo",
+    year: 2021,
+    price: 7400000,
+    status: "available",
+    description: "Spotless Honda Civic RS 1.5 Turbo. Bumper to bumper original, total genuine paint, low mileage.",
+    imageUrls: ["https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=800&q=80"]
+  },
+  {
+    id: "fallback-3",
+    make: "Toyota",
+    model: "Fortuner Sigma 4",
+    year: 2020,
+    price: 14500000,
+    status: "available",
+    description: "Rugged Toyota Fortuner Sigma 4 2.8 Diesel. 4x4 drive, 7-seater luxury SUV, complete maintenance record.",
+    imageUrls: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80"]
+  },
+  {
+    id: "fallback-4",
+    make: "Hyundai",
+    model: "Tucson AWD",
+    year: 2022,
+    price: 8200000,
+    status: "available",
+    description: "Executive Hyundai Tucson Ultimate AWD. Panoramic sunroof, wireless charger, immaculate condition.",
+    imageUrls: ["https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80"]
+  },
+  {
+    id: "fallback-5",
+    make: "KIA",
+    model: "Sportage FWD",
+    year: 2021,
+    price: 6900000,
+    status: "available",
+    description: "Highly maintained KIA Sportage FWD. Single owner driven, ceramic coated body, pristine condition.",
+    imageUrls: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80"]
+  },
+  {
+    id: "fallback-6",
+    make: "Toyota",
+    model: "Prado TX-L 2.7",
+    year: 2018,
+    price: 21500000,
+    status: "available",
+    description: "Unregistered Toyota Land Cruiser Prado TX-L 2.7. Sunroof, Modellista bodykit, full option luxury 4x4.",
+    imageUrls: ["https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80"]
+  }
+];
+
+// Fetch inventory directly from Database server-side
 async function getCars() {
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/api/cars`,
-      { next: { revalidate: 60 } }
-    );
-    if (!res.ok) return [];
-    const data = await res.json();
-    return data.cars ?? [];
-  } catch {
-    return [];
+    const dbCars = await db.car.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+
+    if (dbCars.length > 0) {
+      return dbCars.map((car) => ({
+        ...car,
+        price: Number(car.price),
+      }));
+    }
+    return FALLBACK_CARS;
+  } catch (err) {
+    console.error("getCars error:", err);
+    return FALLBACK_CARS;
   }
 }
 

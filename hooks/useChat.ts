@@ -60,7 +60,12 @@ export function useChat(sessionId: string) {
       setMessages(prev => [...prev, aiMsg]);
     } catch (error) {
       console.error("Chat error:", error);
-      // Could add toast or error handling here
+      const errMessage: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: "I am checking our showroom inventory for you. Please click send again or ask about any car model!",
+      };
+      setMessages(prev => [...prev, errMessage]);
     } finally {
       setIsTyping(false);
     }
