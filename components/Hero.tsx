@@ -24,16 +24,16 @@ export default function Hero() {
         yoyo: true,
       });
 
-      // ── 2. Crossfade Timeline (switches every 8 seconds) ─────────────────
+      // ── 2. Fast & Dynamic Crossfade Timeline (switches every 4 seconds) ─
       const tl = gsap.timeline({ repeat: -1 });
 
       tl.to(img1WrapRef.current, { opacity: 1, duration: 0.1 })
-        .to({}, { duration: 6.5 })
-        .to(img1WrapRef.current, { opacity: 0, duration: 1.5, ease: "power2.inOut" })
-        .to(img2WrapRef.current, { opacity: 1, duration: 1.5, ease: "power2.inOut" }, "<")
-        .to({}, { duration: 6.5 })
-        .to(img2WrapRef.current, { opacity: 0, duration: 1.5, ease: "power2.inOut" })
-        .to(img1WrapRef.current, { opacity: 1, duration: 1.5, ease: "power2.inOut" }, "<");
+        .to({}, { duration: 3 })
+        .to(img1WrapRef.current, { opacity: 0, duration: 1, ease: "power2.inOut" })
+        .to(img2WrapRef.current, { opacity: 1, duration: 1, ease: "power2.inOut" }, "<")
+        .to({}, { duration: 3 })
+        .to(img2WrapRef.current, { opacity: 0, duration: 1, ease: "power2.inOut" })
+        .to(img1WrapRef.current, { opacity: 1, duration: 1, ease: "power2.inOut" }, "<");
 
       // ── 3. Fade-up reveal on mount for text & CTAs ───────────────────────
       if (contentRef.current) {
@@ -52,7 +52,7 @@ export default function Hero() {
     <section
       id="home"
       ref={containerRef}
-      className="relative w-full h-screen min-h-[600px] flex items-center overflow-hidden"
+      className="relative w-full h-screen min-h-[600px] flex items-center overflow-hidden bg-[#050505]"
       aria-label="Hero section"
     >
       {/* Background Image Layer 1: hero-front.jpg (Primary) */}
@@ -66,7 +66,7 @@ export default function Hero() {
           alt="ATTA Motors Hero Front"
           fill
           priority
-          className="object-cover scale-100"
+          className="object-cover object-center scale-100 brightness-110 contrast-105"
           sizes="100vw"
         />
       </div>
@@ -81,15 +81,15 @@ export default function Hero() {
           src="/images/hero/hero-side.jpg"
           alt="ATTA Motors Hero Side"
           fill
-          className="object-cover scale-100"
+          className="object-cover object-center scale-100 brightness-110 contrast-105"
           sizes="100vw"
         />
       </div>
 
-      {/* Dark Gradient Overlays (exact match to existing theme) */}
-      <div className="absolute inset-0 bg-black/40 z-10 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent z-10 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/60 to-transparent z-10 pointer-events-none" />
+      {/* Optimized Light Dark Overlays for Bright, Crisp Car Visibility */}
+      <div className="absolute inset-0 bg-black/20 z-10 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/20 to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/85 via-[#050505]/30 to-transparent z-10 pointer-events-none" />
 
       {/* Hero Content Container */}
       <div className="container relative z-20 flex flex-col items-start px-6">
