@@ -102,7 +102,7 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
 
     // ── 7. Call OpenAI ────────────────────────────────────────────────────────
     const completion = await openai.chat.completions.create({
-      model: "openrouter/free",
+      model: process.env.OPENAI_MODEL ?? "meta-llama/llama-3.3-70b-instruct:free",
       messages: openaiMessages,
       temperature: 0.7,
       max_tokens: 1024,
@@ -110,13 +110,17 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
 
     let rawReply = completion.choices[0]?.message?.content ?? "Sorry, I could not generate a response.";
 
-    // ── 7.5. Clean out safety flag headers injected by OpenRouter/guardrails ─
+    // ── 7.5. Clean out reasoning tags, <unk> tokens, safety flags & prompt leaks ─
     rawReply = rawReply
+      .replace(/<think>[\s\S]*?<\/think>/gi, "")
+      .replace(/<unk>/gi, "")
       .replace(/^User Safety:\s*\w+\s*/gim, "")
       .replace(/^Response Safety:\s*\w+\s*/gim, "")
       .replace(/^Safety:\s*\w+\s*/gim, "")
       .replace(/User Safety:\s*\w+/gi, "")
       .replace(/Response Safety:\s*\w+/gi, "")
+      .replace(/We need to respond showing[\s\S]*?\?/gi, "")
+      .replace(/The spec: When mentioning[\s\S]*/gi, "")
       .trim();
 
     if (!rawReply) {
