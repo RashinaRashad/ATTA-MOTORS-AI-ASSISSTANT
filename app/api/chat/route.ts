@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
 import { db } from "@/lib/db";
 import { openai, buildSystemPrompt } from "@/lib/openai";
+import { retrieveRelevantInventory } from "@/lib/rag";
 import { detectEmailInMessage, detectNameInMessage, sendContactNotification } from "@/lib/resend";
 import { ChatRequestSchema, type CarData, type ChatResponse, type ApiError } from "@/lib/schemas";
 import type { Car } from "@/lib/generated/prisma";
@@ -87,14 +88,8 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
       take: 20,
     });
 
-    // ── 5. Load full car inventory for system prompt injection ────────────────
-    const cars: Car[] = await db.car.findMany({ orderBy: { createdAt: "asc" } });
-    const carInventoryText = cars
-      .map(
-        (c) =>
-          `- ID: ${c.id} | ${c.year} ${c.make} ${c.model} | PKR ${Number(c.price).toLocaleString()} | Status: ${c.status} | Image: ${c.imageUrls?.[0] ?? ""}`
-      )
-      .join("\n");
+    // ── 5. RAG Retrieval: Retrieve top matching cars via pgvector search ───────
+    const { cars, inventoryText: carInventoryText } = await retrieveRelevantInventory(message, 4);
 
     // ── 6. Build OpenAI messages array ────────────────────────────────────────
     const openaiMessages = [
