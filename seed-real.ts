@@ -99,7 +99,8 @@ async function main() {
       color: "Black",
       fuelType: "Petrol",
       imageUrls: [
-        "/images/cars/Landcrause/landcrauser ZX.jfif"
+        "/images/cars/Landcrause/landcrauser_zx.jpg",
+        "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=800"
       ]
     },
     {
