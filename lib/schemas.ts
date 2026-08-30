@@ -6,6 +6,8 @@ export const ChatRequestSchema = z.object({
   message: z.string().min(1, "Message cannot be empty").max(2000, "Message too long"),
   chatId: z.string().uuid("Invalid chat ID format").optional(),
   sessionId: z.string().min(1, "Session ID is required"),
+  userName: z.string().optional(),
+  userEmail: z.string().optional(),
 });
 
 export type ChatRequest = z.infer<typeof ChatRequestSchema>;

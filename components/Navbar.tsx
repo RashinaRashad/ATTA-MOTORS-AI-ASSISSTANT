@@ -9,6 +9,9 @@ export default function Navbar() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
 
+  // Hide Navbar completely on the AI Chat Interface page
+  if (pathname === "/chat") return null;
+
   return (
     <nav className={styles.nav} role="navigation" aria-label="Main navigation">
       <div className={`container ${styles.inner}`}>

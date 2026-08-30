@@ -59,7 +59,7 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
       );
     }
 
-    const { message, chatId, sessionId } = parsed.data;
+    const { message, chatId, sessionId, userName, userEmail } = parsed.data;
 
     // ── 2. Get or create chat ─────────────────────────────────────────────────
     let chat;
@@ -91,9 +91,20 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
     // ── 5. RAG Retrieval: Retrieve top matching cars via pgvector search ───────
     const { cars, inventoryText: carInventoryText } = await retrieveRelevantInventory(message, 4);
 
-    // ── 6. Build OpenAI messages array ────────────────────────────────────────
+    // ── 6. Build OpenAI messages array with Pre-Registered User Context ─────────
+    let systemPrompt = buildSystemPrompt(carInventoryText);
+    if (userName || userEmail) {
+      systemPrompt += `\n\nCURRENT USER IDENTITY (PRE-REGISTERED):
+Customer Name: ${userName || "Valued Customer"}
+Customer Email: ${userEmail || "Registered"}
+
+MANDATORY BOOKING RULE: The customer's identity is already registered with ATTA Motors. When the customer requests a test drive, booking, callback, or reservation:
+- DO NOT ask for their email address again!
+- Confirm their booking request warmly and state: "Thank you ${userName || "so much"}! Your reservation request for this car has been received. CEO Muhammad Abdullah Chaudhry and our dealership sales team will contact you shortly at ${userEmail || "your email"} to finalize your test drive schedule."`;
+    }
+
     const openaiMessages = [
-      { role: "system" as const, content: buildSystemPrompt(carInventoryText) },
+      { role: "system" as const, content: systemPrompt },
       ...history.map((m) => ({
         role: m.role as "user" | "assistant",
         content: m.content,
@@ -162,17 +173,11 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
       .replace(/```cars/gi, "")
       .trim();
 
-    // ── 8.5 Check if message is Booking, Test Drive, or Email submission ─────
-    const isBookingOrEmail =
-      /book|test\s*drive|schedule|email|gmail|contact|reservation|share\s*your\s*email/i.test(message) ||
-      Boolean(detectEmailInMessage(message));
-
-    // CRITICAL REQUIREMENT: If the user is booking, requesting a test drive, or providing their email,
-    // NEVER show car cards/pictures. Car cards should ONLY appear during car recommendations/search.
-    if (isBookingOrEmail) {
+    // ── 8.5 Check if message is Booking / Test Drive ─────────────────────────
+    const isBookingOrTestDrive = /book|test\s*drive|schedule|reservation/i.test(message);
+    if (isBookingOrTestDrive) {
       referencedCars = [];
     } else if (referencedCars.length === 0 && cars.length > 0) {
-      // Fail-safe Fallback: Attach car cards ONLY when user is asking for car options/search
       const matchesText = cleanReply.toLowerCase();
       const mentionedCars = cars.filter(
         (c) =>
@@ -201,23 +206,23 @@ export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse 
       data: { chatId: chat.id, role: "assistant", content: cleanReply },
     });
 
-    // ── 10. Contact detection → Resend email ──────────────────────────────────
+    // ── 10. Contact detection → Resend email & Lead Log ──────────────────────
     let contactDetected = false;
-    const detectedEmail = detectEmailInMessage(message);
-    if (detectedEmail) {
+    const detectedEmail = userEmail || detectEmailInMessage(message);
+    if (detectedEmail || isBookingOrTestDrive) {
       contactDetected = true;
-      const detectedName = detectNameInMessage(message) ?? undefined;
+      const targetEmail = detectedEmail || "customer@attamotors.com";
+      const targetName = userName || detectNameInMessage(message) || undefined;
       try {
         await sendContactNotification({
-          name: detectedName,
-          email: detectedEmail,
+          name: targetName,
+          email: targetEmail,
           message,
           chatId: chat.id,
         });
       } catch (emailErr) {
-        // Email failure should NOT break the chat response — log to Sentry silently
         Sentry.captureException(emailErr, {
-          extra: { chatId: chat.id, email: detectedEmail },
+          extra: { chatId: chat.id, email: targetEmail },
         });
       }
     }

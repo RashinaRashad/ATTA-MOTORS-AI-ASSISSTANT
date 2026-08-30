@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import MessageBubble from "./MessageBubble";
 import TypingIndicator from "./TypingIndicator";
 import CarCarousel from "./CarCarousel";
+import UserLeadModal from "./UserLeadModal";
 import { useChat } from "@/hooks/useChat";
 
 export default function ChatInterface() {
@@ -12,6 +14,10 @@ export default function ChatInterface() {
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
   const [stockSummary, setStockSummary] = useState<string>("Checking live inventory...");
+  const [userName, setUserName] = useState<string>("");
+  const [userEmail, setUserEmail] = useState<string>("");
+  const [showLeadModal, setShowLeadModal] = useState<boolean>(false);
+
   const [suggestions, setSuggestions] = useState<string[]>([
     "Show me luxury SUVs",
     "Do you have any V8 engines?",
@@ -19,7 +25,7 @@ export default function ChatInterface() {
     "Compare Civic and Altis"
   ]);
 
-  // Initialize session ID
+  // Initialize session ID and User Lead check
   useEffect(() => {
     let id = localStorage.getItem("atta_session_id");
     if (!id) {
@@ -27,7 +33,23 @@ export default function ChatInterface() {
       localStorage.setItem("atta_session_id", id);
     }
     setSessionId(id);
+
+    const savedName = localStorage.getItem("atta_user_name");
+    const savedEmail = localStorage.getItem("atta_user_email");
+
+    if (savedName && savedEmail) {
+      setUserName(savedName);
+      setUserEmail(savedEmail);
+    } else {
+      setShowLeadModal(true);
+    }
   }, []);
+
+  const handleModalComplete = (name: string, email: string) => {
+    setUserName(name);
+    setUserEmail(email);
+    setShowLeadModal(false);
+  };
 
   // Fetch dynamic stock for empty state suggestions
   useEffect(() => {
@@ -69,30 +91,46 @@ export default function ChatInterface() {
   };
 
   return (
-    <div className="flex h-[calc(100vh-64px)] overflow-hidden">
-      
-      {/* Sidebar */}
-      <aside className="w-[265px] shrink-0 bg-[var(--card-bg)] border-r border-[var(--border)] flex flex-col shadow-md transition-colors duration-300">
-        <div className="p-4 border-b border-[var(--border)]">
-          <button 
-            onClick={clearChat}
-            className="w-full py-2.5 px-3.5 border-none rounded-xl cursor-pointer bg-gradient-to-br from-[#ffe580] via-[#f5c518] to-[#c89a00] text-black font-heading text-[0.85rem] font-bold flex items-center justify-center gap-2 shadow-sm transition-all hover:translate-y-[-1px]"
-          >
-            <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            New Conversation
-          </button>
-        </div>
-        <div className="font-heading text-[0.65rem] font-bold tracking-[0.12em] uppercase text-[var(--text-muted)] px-4 pt-4 pb-2">
-          Current Session
-        </div>
-        <div className="p-2.5 mx-2 my-0.5 rounded-[10px] bg-[#f5c518]/10 border-l-2 border-[#f5c518] pl-3 text-[var(--text-primary)] text-[0.84rem]">
-          Active Chat
-          <span className="text-[0.68rem] text-[var(--text-muted)] block mt-0.5">Auto-saved</span>
-        </div>
-        <div className="mt-auto p-4 border-t border-[var(--border)] text-[0.72rem] text-[var(--text-muted)] text-center leading-relaxed">
-          🔒 Session auto-saved<br/>No login needed
-        </div>
-      </aside>
+    <>
+      <UserLeadModal 
+        isOpen={showLeadModal} 
+        onComplete={handleModalComplete} 
+      />
+
+      <div className="flex h-screen overflow-hidden">
+        
+        {/* Sidebar */}
+        <aside className="w-[265px] shrink-0 bg-[var(--card-bg)] border-r border-[var(--border)] flex flex-col shadow-md transition-colors duration-300">
+          <div className="p-4 border-b border-[var(--border)] space-y-2">
+            <Link
+              href="/"
+              className="w-full py-2 px-3 rounded-xl border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[#f5c518] text-[0.8rem] font-bold flex items-center justify-center gap-1.5 transition-all"
+            >
+              ← Back to Website
+            </Link>
+
+            <button 
+              onClick={clearChat}
+              className="w-full py-2.5 px-3.5 border-none rounded-xl cursor-pointer bg-gradient-to-br from-[#ffe580] via-[#f5c518] to-[#c89a00] text-black font-heading text-[0.85rem] font-bold flex items-center justify-center gap-2 shadow-sm transition-all hover:translate-y-[-1px]"
+            >
+              <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              New Conversation
+            </button>
+          </div>
+
+          <div className="font-heading text-[0.65rem] font-bold tracking-[0.12em] uppercase text-[var(--text-muted)] px-4 pt-4 pb-1">
+            Registered Visitor
+          </div>
+
+          <div className="p-3 mx-2 my-1 rounded-xl bg-[#f5c518]/10 border-l-3 border-[#f5c518] text-[var(--text-primary)] text-[0.84rem]">
+            <strong className="block font-heading text-[#f5c518]">{userName || "Guest Visitor"}</strong>
+            <span className="text-[0.7rem] text-[var(--text-secondary)] block truncate">{userEmail || "Concierge Session"}</span>
+          </div>
+
+          <div className="mt-auto p-4 border-t border-[var(--border)] text-[0.72rem] text-[var(--text-muted)] text-center leading-relaxed">
+            🔒 Concierge Session Active<br/>No login needed
+          </div>
+        </aside>
 
       {/* Main Chat Area */}
       <main className="flex-1 flex flex-col relative overflow-hidden bg-[var(--bg-main)] transition-colors duration-300">
@@ -185,7 +223,7 @@ export default function ChatInterface() {
           </form>
         </div>
       </main>
-
     </div>
-  );
+  </>
+);
 }

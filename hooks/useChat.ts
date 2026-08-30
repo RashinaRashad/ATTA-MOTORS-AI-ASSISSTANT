@@ -26,13 +26,18 @@ export function useChat(sessionId: string) {
     setIsTyping(true);
 
     try {
+      const userName = typeof window !== "undefined" ? localStorage.getItem("atta_user_name") || undefined : undefined;
+      const userEmail = typeof window !== "undefined" ? localStorage.getItem("atta_user_email") || undefined : undefined;
+
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: content,
           sessionId,
-          chatId: chatId || undefined
+          chatId: chatId || undefined,
+          userName,
+          userEmail,
         })
       });
 
