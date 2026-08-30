@@ -125,7 +125,7 @@ export default function ContactPage() {
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g. Ali Ahmed"
+                        placeholder="Enter Your Full Name"
                         className="w-full px-4 py-3 rounded-xl bg-white/5 border border-[var(--border)] text-[var(--text-primary)] outline-none focus:border-[#f5c518] transition-all font-body text-sm"
                       />
                     </div>
