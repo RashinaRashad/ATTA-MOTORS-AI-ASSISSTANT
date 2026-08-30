@@ -74,14 +74,14 @@ export default function UserLeadModal({ isOpen, initialName = "", initialEmail =
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1.5 font-heading">
-              Your Full Name *
+              NAME *
             </label>
             <input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Chaudhry Ali"
+              placeholder="Your Full Name"
               className="w-full px-4 py-3 rounded-xl bg-white/5 border border-[var(--border)] text-[var(--text-primary)] text-sm outline-none focus:border-[#f5c518] transition-all font-body"
             />
           </div>

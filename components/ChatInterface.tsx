@@ -40,9 +40,9 @@ export default function ChatInterface() {
     if (savedName && savedEmail) {
       setUserName(savedName);
       setUserEmail(savedEmail);
-    } else {
-      setShowLeadModal(true);
     }
+    // ALWAYS open the pop-up modal whenever user enters the AI Chat
+    setShowLeadModal(true);
   }, []);
 
   const handleModalComplete = (name: string, email: string) => {
